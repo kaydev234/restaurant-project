@@ -1,0 +1,9 @@
+node_modules/
+vendor/
+.env
+*.zip
+*.exe
+*.log
+*.mp4
+.DS_Store
+git add .gitignore
