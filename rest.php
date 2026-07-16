@@ -128,3 +128,8 @@
   <script src="bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/js/bootstrap.bundle.js"></script>
 </body>
 </html>
+
+
+cd "c:\xampp\htdocs\restaurant project"
+git remote add origin https://github.com/kaydev234/restarant-project.git
+git push -u origin main
