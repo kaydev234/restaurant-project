@@ -1,4 +1,4 @@
-name: PHP syntax checks
+name: PHP and MySQL integration tests
 
 on:
   push:
@@ -7,8 +7,21 @@ on:
     branches: [main]
 
 jobs:
-  php-lint:
+  test:
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: restaurant_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
     steps:
       - uses: actions/checkout@v4
       - name: Set up PHP
@@ -19,3 +32,11 @@ jobs:
       - name: Check PHP syntax
         run: |
           find . -type f -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+      - name: Import database schema
+        run: mysql -h 127.0.0.1 -uroot -proot restaurant_test < schema.sql
+      - name: Run MySQL integration tests
+        env:
+          TEST_DB_DSN: mysql:host=127.0.0.1;dbname=restaurant_test;charset=utf8mb4
+          TEST_DB_USER: root
+          TEST_DB_PASS: root
+        run: php tests/mysql_integration.php
