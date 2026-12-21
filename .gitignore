@@ -1,2 +1,4 @@
-.vercel
-.env*
+config.local.php
+.env
+.env.*
+.DS_Store
